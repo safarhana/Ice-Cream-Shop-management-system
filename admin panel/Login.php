@@ -2,6 +2,7 @@
 include '../components/Connect.php'; 
 
 if(isset($_POST['submit'])) {
+
   $email = $_POST['email'];
   $email = filter_var($email, FILTER_SANITIZE_STRING);
 
@@ -18,7 +19,7 @@ if(isset($_POST['submit'])) {
     setcookie('seller_id', $row['id'], time() + 60 * 60 * 24 * 30, '/');
     header('Location: Dashboard.php');
     exit();
-  } else  {
+  } else {
       $warning_msg[] = 'Incorrect email or password';
   }
 } 
@@ -36,24 +37,24 @@ if(isset($_POST['submit'])) {
 <body>
   
   <div class="form-container">
-      <form action="" method="post" enctype="multipart/form-data" class="login">
-        <h2>Login Now</h2>
+    <form action="" method="post" enctype="multipart/form-data" class="login">
+      <h2>Login Now</h2>
 
-        <div class="input-field">
-          <p>Your Email <span>*</span></p>
-          <input type="email" name="email" placeholder="Enter your email" maxlength="50" required class="box">
-        </div>
+      <div class="input-field">
+        <p>Your Email <span>*</span></p>
+        <input type="email" name="email" placeholder="Enter your email" maxlength="50" required class="box">
+      </div>
 
-        <div class="input-field">
-          <p>Your Password <span>*</span></p>
-          <input type="password" name="pass" placeholder="Enter your password" maxlength="50" required class="box">
-        </div>
+      <div class="input-field">
+        <p>Your Password <span>*</span></p>
+        <input type="password" name="pass" placeholder="Enter your password" maxlength="50" required class="box">
+      </div>
 
-        <p class="link">Do not have an account? <a href="Register.php">Register now</a></p>
+      <p class="link">Do not have an account? <a href="Register.php">Register now</a></p>
 
-        <input type="submit" name="submit" value="login now" class="btn">
+      <input type="submit" name="submit" value="login now" class="btn">
 
-      </form>
+    </form>
   </div>
   
   <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>

@@ -1,7 +1,7 @@
 <?php 
 include '../components/Connect.php'; 
 
-if(isset($_POST['submit'])) {
+if (isset($_POST['submit'])) {
 
   $id = unique_id();
 
@@ -21,7 +21,7 @@ if(isset($_POST['submit'])) {
   $image = filter_var($image, FILTER_SANITIZE_STRING);
 
   $ext = pathinfo($image, PATHINFO_EXTENSION);
-  $rename = unique_id().'.'.$ext;
+  $rename = unique_id() . '.' . $ext;
 
   $image_size = $_FILES['image']['size'];
   $image_tmp_name = $_FILES['image']['tmp_name'];
@@ -31,31 +31,28 @@ if(isset($_POST['submit'])) {
   $select_seller = $conn->prepare("SELECT * FROM `sellers` WHERE email = ?");
   $select_seller->execute([$email]);
 
-  if($select_seller->rowCount() > 0) {
+  if ($select_seller->rowCount() > 0) {
     $warning_msg[] = 'Email already exists';
   } else {
 
-    if($pass != $cpass){
+    if ($pass !== $cpass) {
       $warning_msg[] = 'Confirm password does not match!';
     } else {
 
       // insert new seller
-      $insert_seller = $conn->prepare("INSERT INTO `sellers`(id, name, email, password, image) VALUES(?, ?, ?, ?, ?)");
+      $insert_seller = $conn->prepare("INSERT INTO `sellers` (id, name, email, password, image) VALUES (?, ?, ?, ?, ?)");
       $insert_seller->execute([$id, $name, $email, $cpass, $rename]);
 
-      if($insert_seller){
-        //move the uploaded image to the server folder
+      if ($insert_seller) {
         move_uploaded_file($image_tmp_name, $image_folder);
         $success_msg[] = 'Registered successfully!';
       } else {
         $error_msg[] = 'Registration failed';
       }
-
     }
-
   }
 
-} // <-- CLOSING BRACE FOR if(isset)
+} // end of submit
 ?>
 
 <!DOCTYPE html>
@@ -63,58 +60,59 @@ if(isset($_POST['submit'])) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>
-    Ice Cream Delights - Registration Page
-  </title>
+  <title>Ice Cream Delights - Registration Page</title>
+
   <link rel="stylesheet" type="text/css" href="../css/Admin_style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+
 </head>
 <body>
-  
+
   <div class="form-container">
-      <form action="" method="post" enctype="multipart/form-data" class="register">
-        <h2>Register Now</h2>
+    <form action="" method="post" enctype="multipart/form-data" class="register">
 
-        <div class="flex">
+      <h2>Register Now</h2>
 
-          <div class="col">
-            <div class="input-field">
-              <p>Your Name <span>*</span></p>
-              <input type="text" name="name" placeholder="Enter your name" maxlength="50" required class="box">
-            </div>
+      <div class="flex">
 
-            <div class="input-field">
-              <p>Your Email <span>*</span></p>
-              <input type="email" name="email" placeholder="Enter your email" maxlength="50" required class="box">
-            </div>
+        <div class="col">
+          <div class="input-field">
+            <p>Your Name <span>*</span></p>
+            <input type="text" name="name" placeholder="Enter your name" maxlength="50" required class="box">
           </div>
 
-          <div class="col">
-            <div class="input-field">
-              <p>Your Password <span>*</span></p>
-              <input type="password" name="pass" placeholder="Enter your password" maxlength="50" required class="box">
-            </div>
+          <div class="input-field">
+            <p>Your Email <span>*</span></p>
+            <input type="email" name="email" placeholder="Enter your email" maxlength="50" required class="box">
+          </div>
+        </div>
 
-            <div class="input-field">
-              <p>Confirm Password <span>*</span></p>
-              <input type="password" name="cpass" placeholder="Confirm your password" maxlength="50" required class="box">
-            </div>
+        <div class="col">
+          <div class="input-field">
+            <p>Your Password <span>*</span></p>
+            <input type="password" name="pass" placeholder="Enter your password" maxlength="50" required class="box">
           </div>
 
+          <div class="input-field">
+            <p>Confirm Password <span>*</span></p>
+            <input type="password" name="cpass" placeholder="Confirm your password" maxlength="50" required class="box">
+          </div>
         </div>
 
-        <div class="input-field">
-          <p>Your Picture <span>*</span></p>
-          <input type="file" name="image" accept="image/*" required class="box">
-        </div>
+      </div>
 
-        <p class="link">Already have an account? <a href="Login.php">Login now</a></p>
+      <div class="input-field">
+        <p>Your Picture <span>*</span></p>
+        <input type="file" name="image" accept="image/*" required class="box">
+      </div>
 
-        <input type="submit" name="submit" value="register now" class="btn">
+      <p class="link">Already have an account? <a href="Login.php">Login now</a></p>
 
-      </form>
+      <input type="submit" name="submit" value="register now" class="btn">
+
+    </form>
   </div>
-  
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
   <?php include '../components/Alert.php'; ?>
 
