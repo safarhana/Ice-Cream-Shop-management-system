@@ -24,5 +24,44 @@
            <div class = "main-container">
              <?php include '../components/Admin_header.php'; ?> 
 
-            </body> 
-            </html>
+             <section class="dasboard">
+              <div class="heading">
+                <img src="../image/separator-img.png">
+      </div>
+
+          <div class="box-container">
+            <div class="box">
+              <h3>welcome</h3>
+              <p><?=$fetch_profile['name']; ?></p>
+              <a href="Update.php" class="btn">update profile</a>
+         </div>
+         <div class="box">
+          <?php
+          $select_message = $conn->prepare("SELECT * FROM `message`");
+          $select_message->execute();
+          $number_of_msg = $select_message->rowcount();
+          ?>
+          <h3><?=$number_of_msg; ?></h3>
+          <p>unread messages</p>
+          <a href="Admin_message.php" class="btn">see message</a>
+        </div>
+
+         <div class="box">
+          <?php
+          $select_products = $conn->prepare("SELECT * FROM `products` WHERE seller_id= ?");
+          $select_products->execute([$seller_id]);
+          $number_of_products = $select_products->rowcount();
+          ?>
+          <h3><?=$number_of_products; ?></h3>
+          <p>products added</p>
+          <a href="Add_products.php" class="btn">add products</a>
+        </div>
+
+
+    </div>
+   </section>
+
+</div>
+
+</body> 
+</html>
