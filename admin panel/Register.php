@@ -41,7 +41,7 @@ if (isset($_POST['submit'])) {
 
       // insert new seller
       $insert_seller = $conn->prepare("INSERT INTO `sellers` (id, name, email, password, image) VALUES (?, ?, ?, ?, ?)");
-      $insert_seller->execute([$id, $name, $email, $cpass, $rename]);
+      $insert_seller->execute([$id, $name, $email, $pass, $rename]);
 
       if ($insert_seller) {
         move_uploaded_file($image_tmp_name, $image_folder);
