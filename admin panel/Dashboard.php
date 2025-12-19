@@ -1,12 +1,10 @@
 <?php
-
 include '../components/Connect.php';
 
 
 if (isset($_COOKIE['seller_id'])) {
     $seller_id = $_COOKIE['seller_id'];
 } else {
-
     $seller_id = '';
     header('Location: Login.php');
     exit();
@@ -14,33 +12,32 @@ if (isset($_COOKIE['seller_id'])) {
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ice Cream delights - Seller dashboard</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ice Cream Delights - Seller dashboard</title>
     
     <link rel="stylesheet" type="text/css" href="../css/Admin_style.css">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+
+    <!-- Boxicons CDN Link -->
     
     <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
 </head>
 <body>
     <div class="main-container">
-        <?php 
-        // Include the admin header/navigation component
-        include '../components/Admin_header.php'; 
-        ?>
+        <?php include '../components/Admin_header.php';  ?>
 
         <section class="dashboard">
             <div class="heading">
-                <img src="../image/separator-img.png" alt="Separator Image">
+                <img src="../image/separator-img.png">
             </div>
 
             <div class="box-container">
                 <div class="box">
-                    <h3>welcome</h3>
+                    <h3>welcome !</h3>
                     <p><?= $fetch_profile['name']; ?></p>
                     <a href="Update.php" class="btn">update profile</a>
                 </div>
@@ -152,5 +149,9 @@ if (isset($_COOKIE['seller_id'])) {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
     
     <?php include '../components/Alert.php'; ?>
+
+    <!-- custom js link -->
+     <script src = "../js/Admin_script.js"></script>
+
 </body>
 </html>

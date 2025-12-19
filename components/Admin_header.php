@@ -12,18 +12,20 @@
         $select_profile->execute([$seller_id]);
         if($select_profile->rowCount() > 0) {
             $fetch_profile = $select_profile->fetch(PDO::FETCH_ASSOC);
-        
+        }
         ?>
 
         <div class="profile">
             <img src="../uploaded_files/<?=$fetch_profile['image']; ?>" class="logo-img" width="150">
-            <p><?=$fetch_profile['name']; ?></p> <div class ="flex-btn">
+            <p><?=$fetch_profile['name']; ?></p> 
+            <div class ="flex-btn">
                 <a href="Profile.php" class="btn">profile</a>
                 <a href="../components/Admin_logout.php" onclick="return confirm('logout from this website');" class="btn">logout</a>
             </div>
         </div>
-        <?php } ?>
-    </div> </header>
+        <?php  ?>
+    </div>
+ </header>
 
 <div class="sidebar-container">
     <div class = "sidebar">
@@ -46,7 +48,7 @@
                 <li><a href="View_products.php"><i class="bx bxs-food-menu"></i>View Products</a></li>
                 <li><a href="User_accounts.php"><i class="bx bxs-user-detail"></i>Accounts</a></li>
                 <li><a href="../components/Admin_logout.php" onclick="return confirm('logout from this website');"><i
-                class="bx bxs-log-out"></i>Logout</a></li> </ul>
+                class="bx bxs-log-out"></i>Dashboard</a></li> </ul>
         </div>
 
         <h5>Find Us</h5>
