@@ -8,9 +8,9 @@ if (isset($_COOKIE['seller_id'])) {
     header('Location: Login.php');
     exit();
 }
-
+//ADD PRODUCT
 if (isset($_POST['publish'])) {
-    $id = unique_id(); // Ensure this function exists in Connect.php
+    $id = unique_id(); 
     $name = filter_var($_POST['name'], FILTER_SANITIZE_STRING);
     $price = filter_var($_POST['price'], FILTER_SANITIZE_STRING);
     $description = filter_var($_POST['description'], FILTER_SANITIZE_STRING);
@@ -23,17 +23,17 @@ if (isset($_POST['publish'])) {
     $image_tmp_name = $_FILES['image']['tmp_name'];
     $image_folder = '../uploaded_files/'.$image;
 
-    // Check if image name already exists for this seller
+   
     $select_image = $conn->prepare("SELECT * FROM `products` WHERE image=? AND seller_id=?");
     $select_image->execute([$image, $seller_id]);
 
     if ($image != '') {
         if ($select_image->rowCount() > 0) {
             $warning_msg[] = "Image name already exists!";
-        } elseif ($image_size > 2000000) { // Check if larger than 2MB
+        } elseif ($image_size > 2000000) { 
             $warning_msg[] = "Image is too large!";
         } else {
-            // Move file and insert into DB
+         
             $insert_product = $conn->prepare("INSERT INTO `products`(id, seller_id, name, price, image, stock, product_detail, status) VALUES(?,?,?,?,?,?,?,?)");
             $insert_product->execute([$id, $seller_id, $name, $price, $image, $stock, $description, $status]);
             
@@ -41,7 +41,42 @@ if (isset($_POST['publish'])) {
             $success_msg[] = "Product added successfully!";
         }
     }
-}
+
+  }
+    //ADD PRODUCT TO DATABASE AS DRAFT
+    if (isset($_POST['draft'])) {
+    $id = unique_id(); 
+    $name = filter_var($_POST['name'], FILTER_SANITIZE_STRING);
+    $price = filter_var($_POST['price'], FILTER_SANITIZE_STRING);
+    $description = filter_var($_POST['description'], FILTER_SANITIZE_STRING);
+    $stock = filter_var($_POST['stock'], FILTER_SANITIZE_STRING);
+    $status = 'deactive';
+
+    $image = $_FILES['image']['name'];
+    $image = filter_var($image, FILTER_SANITIZE_STRING);
+    $image_size = $_FILES['image']['size'];
+    $image_tmp_name = $_FILES['image']['tmp_name'];
+    $image_folder = '../uploaded_files/'.$image;
+
+   
+    $select_image = $conn->prepare("SELECT * FROM `products` WHERE image=? AND seller_id=?");
+    $select_image->execute([$image, $seller_id]);
+
+    if ($image != '') {
+        if ($select_image->rowCount() > 0) {
+            $warning_msg[] = "Image name already exists!";
+        } elseif ($image_size > 2000000) { 
+            $warning_msg[] = "Image is too large!";
+        } else {
+         
+            $insert_product = $conn->prepare("INSERT INTO `products`(id, seller_id, name, price, image, stock, product_detail, status) VALUES(?,?,?,?,?,?,?,?)");
+            $insert_product->execute([$id, $seller_id, $name, $price, $image, $stock, $description, $status]);
+            
+            move_uploaded_file($image_tmp_name, $image_folder);
+            $success_msg[] = "Product saved as draft successfully!";
+        }
+    }
+  }
 ?>
 
 <!DOCTYPE html>
@@ -76,7 +111,7 @@ if (isset($_POST['publish'])) {
                 </div>
 
                 <div class="input-field">
-                    <p>Product Description <span>*</span></p>
+                    <p>Product Detail <span>*</span></p>
                     <textarea name="description" required maxlength="1000" placeholder="Add product description" class="box"></textarea>
                 </div>
 
