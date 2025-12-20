@@ -15,19 +15,12 @@
 :root {
 
     --space: 2rem;
-
     --main-color: #da6285;
-
     --pink-color: #ff8e9d;
-
     --pink-opacity: #ffe6e9;
-
     --white-alpha-40: rgba(255, 255, 255, 0.40);
-
     --white-alpha-25: rgba(255, 255, 255, 0.25);
-
     --backdrop-filter: blur(5px);
-
     --box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.40);
 
 }
@@ -39,17 +32,12 @@
 body {
 
     background-image: url(../image/seller_bg1.jpg);
-
     background-position: center;
 
 }
 
-
-
 html {
-
     scroll-behavior: smooth;
-
 }
 
 
@@ -59,25 +47,15 @@ html {
 .btn {
 
     background-color: var(--white-alpha-25);
-
     border: 2px solid var(--white-alpha-40);
-
     backdrop-filter: var(--backdrop-filter);
-
     box-shadow: var(--box-shadow);
-
     text-transform: capitalize;
-
     color: var(--main-color);
-
     padding: 1rem 2rem;
-
     border-radius: 1.5rem;
-
     font-size: 20px;
-
     cursor: pointer;
-
     position: relative;
 
 }
@@ -87,25 +65,15 @@ html {
 .btn::before {
 
     position: absolute;
-
     content: '';
-
     top: 0;
-
     left: 0;
-
     height: 100%;
-
     width: 0;
-
     border-radius: 30px;
-
     background-color: var(--main-color);
-
     z-index: -1;
-
     transition: width 0.3s ease;
-
     text-align: center;
 
 }
@@ -113,17 +81,13 @@ html {
 
 
 .btn:hover::before {
-
     width: 100%;
-
 }
 
 
 
 .btn:hover {
-
     color: #fff;
-
 }
 
 
@@ -133,29 +97,17 @@ html {
 .empty {
 
     background-color: var(--white-alpha-25);
-
     border: 2px solid var(--white-alpha-40);
-
     backdrop-filter: var(--backdrop-filter);
-
     box-shadow: var(--box-shadow);
-
     text-transform: capitalize;
-
     color: var(--main-color);
-
     padding: 1.5rem;
-
     text-align: center;
-
     margin: 2rem auto;
-
     margin-bottom: 2rem;
-
     width: 50vw;
-
     line-height: 2;
-
     border-radius: .5rem;
 
 }
@@ -163,9 +115,7 @@ html {
 
 
 .empty p {
-
     font-size: 20px;
-
     padding-bottom: 2rem;
 
 }
@@ -175,15 +125,12 @@ html {
 /* Input */
 
 input[type='submit'] {
-
     cursor: pointer;
-
 }
 
 
 
 input[type='submit']:hover {
-
     color: var(--main-color);
 
 }
@@ -193,11 +140,8 @@ input[type='submit']:hover {
 /* Box Container */
 
 .box-container {
-
     display: grid;
-
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-
     gap: 1rem;
 
 }
@@ -207,13 +151,9 @@ input[type='submit']:hover {
 .box-container .box {
 
     background-color: var(--white-alpha-25);
-
     border: 2px solid var(--white-alpha-40);
-
     backdrop-filter: var(--backdrop-filter);
-
     box-shadow: var(--box-shadow);
-
     margin: 1rem;
 
 }
@@ -225,9 +165,7 @@ input[type='submit']:hover {
 .heading {
 
     text-align: center;
-
     line-height: 1.5;
-
     font-size: 2rem;
 
 }
@@ -235,9 +173,7 @@ input[type='submit']:hover {
 
 
 .heading h1 {
-
     text-transform: capitalize;
-
 }
 
 
@@ -245,9 +181,7 @@ input[type='submit']:hover {
 .heading span {
 
     color: var(--main-color);
-
     text-transform: capitalize;
-
     font-size: 16px;
 
 }
@@ -257,7 +191,6 @@ input[type='submit']:hover {
 .heading img {
 
     margin-top: .5rem;
-
     width: 150px !important;
 
 }
@@ -269,11 +202,8 @@ section,
 .post-editor {
 
     width: calc(100% - 260px);
-
     min-height: 100vh;
-
     padding: 4%;
-
     margin: 80px 0 2% 260px;
 
 }
@@ -283,7 +213,6 @@ section,
 .flex-btn {
 
     display: flex;
-
     justify-content: space-between;
 
 }
@@ -291,9 +220,7 @@ section,
 
 
 .flex-btn .btn {
-
     margin: 5rem;
-
 }
 
 
@@ -301,9 +228,7 @@ section,
 /* custom scroll bar */
 
 ::-webkit-scrollbar {
-
     width: 10px;
-
 }
 
 
@@ -311,17 +236,11 @@ section,
 ::-webkit-scrollbar-thumb {
 
     -webkit-border-radius: 20px;
-
     border-radius: 20px;
-
     height: 40px;
-
     margin-top: 30px;
-
     margin-bottom: 30px;
-
     background-color: var(--pink-color);
-
     position: relative;
 
 }
@@ -331,19 +250,12 @@ section,
 ::-webkit-scrollbar-track {
 
     background-color: transparent;
-
     -webkit-border-radius: 20px;
-
     border-radius: 20px;
-
     height: 40px;
-
     margin-top: 30px;
-
     margin-bottom: 30px;
-
     margin-right: 10px;
-
     margin-left: 10px;
 
 }
@@ -355,17 +267,11 @@ section,
 .form-container {
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     flex-direction: column;
-
     min-height: 100vh;
-
     padding: 4% 0;
-
     position: relative;
 
 }
@@ -375,15 +281,10 @@ section,
 .form-container form {
 
     background-color: var(--white-alpha-25);
-
     border: 2px solid var(--white-alpha-40);
-
     backdrop-filter: var(--backdrop-filter);
-
     box-shadow: var(--box-shadow);
-
     border-radius: .5rem;
-
     padding: 2rem;
 
 }
@@ -393,7 +294,6 @@ section,
 .form-container form .flex {
 
     display: flex;
-
     gap: 2rem;
 
 }
@@ -401,33 +301,25 @@ section,
 
 
 .form-container form .flex .col {
-
     flex: 1 1 100%;
-
 }
 
 
 
 .form-container .box {
-
     width: 100%;
-
 }
 
 
 
 .form-container .login {
-
     width: 50rem;
-
 }
 
 
 
 .form-container .register {
-
     width: 60rem;
-
 }
 
 
@@ -1109,23 +1001,14 @@ header .right {
 .show-post .box-container .box  .status {
 
     position: absolute;
-
     left: 1%;
-
     top: 1%;
-
     text-transform: uppercase;
-
     font-size: 1rem;
-
     margin-bottom: 1rem;
-
     padding: .5rem 1rem;
-
     border-radius: 5rem;
-
     display: inline-block;
-
     background-color: var(--white-alpha-40);
 
 }
@@ -1133,21 +1016,13 @@ header .right {
 .show-post .box-container .box  .price {
 
     width: 70px;
-
     height: 70px;
-
     line-height: 70px;
-
     text-align: center;
-
     border-radius: 50px;
-
     position: absolute;
-
     right: 5%;
-
     top: 5%;
-
     font-weight: bolder;
 
     background-color: var(--pink-color);
@@ -1157,11 +1032,8 @@ header .right {
 .show-post .box-container .box  .title {
 
     font-size: 1.2rem;
-
     text-transform: uppercase;
-
     text-align: center;
-
     margin-bottom: 1rem;
 
 }
@@ -1169,9 +1041,7 @@ header .right {
 .show-post .box-container .box  .posts-content {
 
     font-size: 1.3rem;
-
     line-height: 1.5;
-
     padding: 1rem;
 
 }
@@ -1179,47 +1049,103 @@ header .right {
 .show-post .box-container .box  .btn {
 
     margin: .2rem;
-
     padding: .2rem 1.5rem;
-
     width: 30%;
-
     text-align: center;
 
 }
 
 .show-post .box-container .box button {
-
     width: 30%;
-
 }
 
+.post-editor {
+    width: 100%;
+}
 
+.read_post {
+    display: flex;
+    flex-direction: column;
+}
 
+.read_post form {
+    width: 100%;
+    padding: 2rem;
+    position: relative;
+}
+.read_post form .status {
+    border-radius: .5rem;
+    padding: .5rem 2rem;
+    font-size: 1.1rem;
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+.read_post form .price {
+    position: absolute;
+    top: 5%;
+    right: 5%;
+    font-weight: bolder;
+    font-size: 2rem;
+}
+
+.read_post form .image {
+    width: 100%;
+    border-radius: .5rem;
+    margin-top: 1.5rem;
+}
+
+.read_post form .title {
+    font-size: 2.5rem;
+    color: var(--main-color);
+    margin-top: 1.5rem;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.read_post form .content {
+    line-height: 2;
+    font-size: 1.2rem;
+    color: gray;
+    padding: 1rem 0;
+}
+
+.read_post form .flex-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.read_post form .flex-btn .btn {
+    flex: 1;
+    margin: 0 5px;
+    text-align: center;
+    height: 50px;
+}
+
+.read_post form .flex-btn a {
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
 /* media screen */
 
 @media screen and (max-width:991px) {
 
     .toggle-btn {
-
         display: block;
-
     }
 
     .sidebar {
 
         padding-top: 4rem;
-
         position: fixed;
-
         width: 0;
-
         transition: .5s;
-
         z-index: 101;
-
         top: 80px;
-
         overflow: hidden;
 
     }
@@ -1227,17 +1153,13 @@ header .right {
 
 
     .sidebar.active {
-
         width: 300px;
-
     }
 
 
 
     .sidebar .profile {
-
         margin-top: .5rem;
-
     }
 
 
@@ -1247,9 +1169,7 @@ header .right {
     .post-editor {
 
         width: 100%;
-
         margin-left: 0;
-
         margin-top: 100px;
 
     }
@@ -1257,13 +1177,11 @@ header .right {
 
 
     .sidebar.active {
-
         width: 260px;
-
     }
 
 }
-/* PASTE THE NEW CODE HERE */
+
 @media screen and (min-width: 992px) {
     .sidebar.active {
         left: -260px;

@@ -9,23 +9,23 @@ if (isset($_COOKIE['seller_id'])) {
     exit();
 }
 
-// Delete product logic with image cleanup
+// Delete product 
 if(isset($_POST['delete'])) {
     $p_id = $_POST['product_id'];
     $p_id = filter_var($p_id, FILTER_SANITIZE_STRING); 
 
-    // Fetch the image filename to delete it from the folder
+    
     $select_product = $conn->prepare("SELECT * FROM `products` WHERE id = ? AND seller_id = ?");
     $select_product->execute([$p_id, $seller_id]);
     $fetch_product = $select_product->fetch(PDO::FETCH_ASSOC);
 
     if($select_product->rowCount() > 0){
-        // Remove image file from the 'uploaded_files' directory
+       
         if(!empty($fetch_product['image']) && file_exists('../uploaded_files/'.$fetch_product['image'])){
             unlink('../uploaded_files/'.$fetch_product['image']);
         }
         
-        // Delete the database record
+       
         $delete_product = $conn->prepare("DELETE FROM `products` WHERE id = ? AND seller_id = ?");
         $delete_product->execute([$p_id, $seller_id]);
         $success_msg[] = "Product deleted successfully!";
@@ -80,7 +80,7 @@ if(isset($_POST['delete'])) {
                     <img src="../image/shape-19.png" class="shap">
                     <div class="title"><?= $fetch_products['name']; ?></div>
                     <div class="flex-btn">
-                        <a href="Edit_products.php?id=<?= $fetch_products['id']; ?>" class="btn">edit</a>
+                        <a href="Edit_product.php?id=<?= $fetch_products['id']; ?>" class="btn">edit</a>
                         <button type="submit" name="delete" class="btn" onclick="return confirm('delete this product?');">delete</button>
                         <a href="Read_product.php?post_id=<?= $fetch_products['id']; ?>" class="btn">read</a>
                     </div>
@@ -89,10 +89,12 @@ if(isset($_POST['delete'])) {
             <?php
                 }
             } else {
-                echo '<div class="empty">
+            ?>
+                <div class="empty">
                     <p>no products added yet! <br> 
                     <a href="Add_products.php" class="btn" style="margin-top: 1.5rem;">add products</a></p>
-                </div>';
+                </div>
+            <?php
             }
             ?>
         </div>
