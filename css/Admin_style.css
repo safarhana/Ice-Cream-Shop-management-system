@@ -1,19 +1,11 @@
 * {
-
     margin: 0;
-
     padding: 0;
-
     box-sizing: border-box;
-
     outline: none;
-
     border: none;
-
     text-decoration: none;
-
     list-style: none;
-
 }
 
 
@@ -49,8 +41,6 @@ body {
     background-image: url(../image/seller_bg1.jpg);
 
     background-position: center;
-
-   
 
 }
 
@@ -89,8 +79,6 @@ html {
     cursor: pointer;
 
     position: relative;
-
-   
 
 }
 
@@ -169,8 +157,6 @@ html {
     line-height: 2;
 
     border-radius: .5rem;
-
-   
 
 }
 
@@ -282,12 +268,12 @@ section,
 
 .post-editor {
 
+    width: calc(100% - 260px);
 
-    /* Change width to calculate remaining space */
-    width: calc(100% - 260px); 
     min-height: 100vh;
+
     padding: 4%;
-    /* Set left margin to match sidebar width */
+
     margin: 80px 0 2% 260px;
 
 }
@@ -360,13 +346,11 @@ section,
 
     margin-left: 10px;
 
-} 
+}
 
 
 
 /* Form container */
-
-
 
 .form-container {
 
@@ -386,6 +370,8 @@ section,
 
 }
 
+
+
 .form-container form {
 
     background-color: var(--white-alpha-25);
@@ -402,7 +388,9 @@ section,
 
 }
 
-.form-container form .flex{
+
+
+.form-container form .flex {
 
     display: flex;
 
@@ -412,7 +400,7 @@ section,
 
 
 
-.form-container form .flex .col{
+.form-container form .flex .col {
 
     flex: 1 1 100%;
 
@@ -420,7 +408,7 @@ section,
 
 
 
-.form-container .box{
+.form-container .box {
 
     width: 100%;
 
@@ -436,7 +424,7 @@ section,
 
 
 
-.form-container .register{
+.form-container .register {
 
     width: 60rem;
 
@@ -480,13 +468,15 @@ section,
 
     margin-bottom: 1rem;
 
-    color:var(--main-color);
+    color: var(--main-color);
 
     text-transform: capitalize;
 
     font-weight: bolder;
 
 }
+
+
 
 .form-container form p {
 
@@ -526,6 +516,8 @@ section,
 
 }
 
+
+
 .form-container form .link a:hover {
 
     color: var(--pink-color);
@@ -536,7 +528,7 @@ section,
 
 
 
-.form-container form .box{
+.form-container form .box {
 
     background-color: var(--white-alpha-25);
 
@@ -586,11 +578,15 @@ section,
 
 }
 
+
+
 .post-editor input[type='submit'] {
 
     width: 49%;
 
 }
+
+
 
 .order-container input[type='submit'] {
 
@@ -599,6 +595,8 @@ section,
     padding: 1rem;
 
 }
+
+
 
 /* Header section */
 
@@ -662,7 +660,7 @@ header .right {
 
     margin-left: .5rem;
 
-    display: none;
+    display: block;
 
 }
 
@@ -696,9 +694,7 @@ header .right {
 
     overflow: hidden;
 
-     display: none;
-
- 
+    display: none;
 
 }
 
@@ -711,8 +707,6 @@ header .right {
         transform: translateY(1rem);
 
     }
-
-
 
     100% {
 
@@ -761,6 +755,8 @@ header .right {
     margin: 0.5rem;
 
 }
+
+
 
 .main-container {
 
@@ -996,6 +992,8 @@ header .right {
 
 }
 
+
+
 /*admin dashboard */
 
 .dashboard .box-container .box {
@@ -1024,8 +1022,6 @@ header .right {
 
 .dashboard .box-container .box p {
 
-   
-
     padding: 1rem;
 
     font-size: 1.8rem;
@@ -1033,6 +1029,168 @@ header .right {
     text-transform: capitalize;
 
     margin: 1rem 0;
+
+}
+
+
+
+.show-post .box-container .box {
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+
+.show-post .box-container .box:hover .image {
+
+    transform: scale(1.1);
+
+}
+
+
+
+.show-post .box-container .box .image {
+
+    width: 100%;
+
+    height: 25rem;
+
+    object-fit: cover;
+
+    transition: .5s;
+
+    background-color: palegreen;
+
+}
+
+
+
+.show-post .box-container .box .content {
+
+    position: relative;
+
+    display: block;
+
+    background-color: #fff;
+
+    padding: 40px 10px;
+
+    margin-top: -80px;
+
+    border-top-right-radius: 80px;
+
+    text-align: center;
+
+    line-height: 1.5;
+
+}
+
+.show-post .box-container .box .content .shap {
+
+    position: absolute;
+
+    left: 0;
+
+    top: -80px;
+
+    width: 80px;
+
+    height: 80px;
+
+    background-repeat: no-repeat;
+
+}
+
+
+
+.show-post .box-container .box  .status {
+
+    position: absolute;
+
+    left: 1%;
+
+    top: 1%;
+
+    text-transform: uppercase;
+
+    font-size: 1rem;
+
+    margin-bottom: 1rem;
+
+    padding: .5rem 1rem;
+
+    border-radius: 5rem;
+
+    display: inline-block;
+
+    background-color: var(--white-alpha-40);
+
+}
+
+.show-post .box-container .box  .price {
+
+    width: 70px;
+
+    height: 70px;
+
+    line-height: 70px;
+
+    text-align: center;
+
+    border-radius: 50px;
+
+    position: absolute;
+
+    right: 5%;
+
+    top: 5%;
+
+    font-weight: bolder;
+
+    background-color: var(--pink-color);
+
+}
+
+.show-post .box-container .box  .title {
+
+    font-size: 1.2rem;
+
+    text-transform: uppercase;
+
+    text-align: center;
+
+    margin-bottom: 1rem;
+
+}
+
+.show-post .box-container .box  .posts-content {
+
+    font-size: 1.3rem;
+
+    line-height: 1.5;
+
+    padding: 1rem;
+
+}
+
+.show-post .box-container .box  .btn {
+
+    margin: .2rem;
+
+    padding: .2rem 1.5rem;
+
+    width: 30%;
+
+    text-align: center;
+
+}
+
+.show-post .box-container .box button {
+
+    width: 30%;
 
 }
 
@@ -1084,24 +1242,40 @@ header .right {
 
 
 
-   
+    section,
 
+    .post-editor {
 
+        width: 100%;
 
-section,
+        margin-left: 0;
 
-.post-editor {
-
-   
-
-    width: 100%;
-        margin-left: 0; /* Reset margin so it doesn't leave a gap on mobile */
         margin-top: 100px;
-}
 
-.sidebar.active {
+    }
+
+
+
+    .sidebar.active {
+
         width: 260px;
+
     }
 
 }
+/* PASTE THE NEW CODE HERE */
+@media screen and (min-width: 992px) {
+    .sidebar.active {
+        left: -260px;
+    }
+    
+    .sidebar {
+        transition: .5s;
+    }
 
+    .sidebar.active ~ section,
+    .sidebar.active ~ .post-editor {
+        width: 100%;
+        margin-left: 0;
+    }
+}
